@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端一键建站"
+  short_description: "三阶段生成流程图、PRD，并按 Vue/React/uni-app/Taro 目标类型生成代码"
+  default_prompt: "Use $frontend-one-click-site to move source materials into 01原始材料, generate a flowchart, wait for confirmation before creating the PRD, then confirm targetType as vue, react, vue-mp, or react-mp before generating frontend code."
