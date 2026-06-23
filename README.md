@@ -1,19 +1,19 @@
-# Frontend One Click Site Skill
+# 前端一键建站技能
 
-`frontend-one-click-site` is a Codex skill for staged frontend generation. It guides a three-step workflow:
+`frontend-one-click-site` 是 Codex 中一项用于分阶段生成前端的技能。 一共分为三步工作流程：
 
-1. Generate a visual flowchart from the original requirements.
-2. Wait for confirmation, then generate a detailed PRD.
-3. Wait for confirmation, then confirm `targetType` and generate frontend code.
+1. 根据原始需求生成流程图。
+2. 等待确认后，生成详细的产品需求文档 (PRD)。
+3. 等待确认，然后确认targetType并生成前端代码。
 
-Supported code targets:
+支持的代码语言类型:
 
 - `vue`
 - `react`
 - `vue-mp`
 - `react-mp`
 
-## Repository Layout
+## 存储库布局
 
 ```text
 skills/
@@ -23,9 +23,9 @@ skills/
     references/
 ```
 
-## Install In Codex
+## 在 Codex 中安装
 
-After this repository is published to GitHub, install the skill with the built-in installer:
+### 将此代码库发布到 GitHub 后，使用内置安装程序安装该技能：
 
 ```bash
 python "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
@@ -34,14 +34,14 @@ python "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-g
   --method git
 ```
 
-Restart Codex after installation so the new skill is discovered.
+安装完成后重启 Codex，以便发现新技能。
 
-## Manual Install
+### 手动安装
 
-Copy `skills/frontend-one-click-site` into your local Codex skills directory:
+复制 `skills/frontend-one-click-site` 到本地 Codex 技能目录：
 
 ```text
 ~/.codex/skills/frontend-one-click-site
 ```
 
-Then restart Codex.
+然后重启 Codex。
