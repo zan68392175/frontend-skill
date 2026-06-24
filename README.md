@@ -29,7 +29,7 @@ skills/
 
 ```bash
 python "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo <github-owner>/<github-repo> \
+  --repo zan68392175/frontend-skill \
   --path skills/frontend-one-click-site \
   --method git
 ```
