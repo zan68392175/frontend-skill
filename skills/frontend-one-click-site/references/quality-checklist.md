@@ -7,8 +7,8 @@
 - Read frontend technical standard.
 - Inspect existing app structure or confirm no app exists.
 - Try to inspect design source; if blocked, record the reason.
-- Read `references/code-targets.md` before Stage 3 code planning.
-- Create or use the required archive folders: `01原始材料/`, `02流程图/`, `03细化需求文档/`, `code/`.
+- Read `references/code-targets.md` before Stage 5 code planning.
+- Create or use the required archive folders: `01原始材料/`, `02流程图/`, `03细化需求文档/`, `04二次确认需求文档/`, `code/`.
 - Move source requirements, backend API docs, and frontend technical docs into `01原始材料/`.
 - Confirm no duplicate original material files remain in the workspace root.
 
@@ -20,51 +20,59 @@
 - Stage 2: present the detailed PRD plan and wait for confirmation before writing the PRD.
 - Stage 2 output: place detailed PRD artifacts in `03细化需求文档/`.
 - Stage 2 to Stage 3: ask for confirmation after the detailed PRD is delivered.
-- Stage 3: confirm or ask for `targetType` before presenting the implementation plan.
-- Stage 3: if `targetType` is missing, ask the user to choose `vue`, `react`, `vue-mp`, or `react-mp` and do not edit code.
-- Stage 3: present the frontend implementation plan with `targetType` and wait for confirmation before editing code.
-- Stage 3 output: place generated frontend code in `code/` unless adapting an existing app in place with user approval.
+- Stage 3: generate a numbered PRD refinement question list with recommended defaults.
+- Stage 3: require user confirmation or revision for each implementation-relevant question.
+- Stage 4: generate the second confirmed PRD from the detailed PRD plus confirmed answers.
+- Stage 4 output: place second confirmed PRD artifacts in `04二次确认需求文档/`.
+- Stage 4 to Stage 5: ask for confirmation after the second confirmed PRD is delivered.
+- Stage 5: confirm or ask for `targetType` before presenting the implementation plan.
+- Stage 5: if `targetType` is missing, ask the user to choose `vue`, `react`, `vue-mp`, `react-mp`, or `native` and do not edit code.
+- Stage 5: present the frontend implementation plan with `targetType` and required comment strategy, then wait for confirmation before editing code.
+- Stage 5 output: place generated frontend code in `code/` unless adapting an existing app in place with user approval.
 
 ## During Implementation
 
 - Use existing repo conventions first when they match the selected target.
-- Keep route/page config centralized.
+- Keep route/page config centralized where the selected target supports that pattern.
 - Keep requests out of display components.
 - Keep raw API payloads out of page templates.
-- Provide loading, empty, error, and success states.
+- Provide loading, empty, error, and success states where the target and scope call for them.
 - Ensure clickable elements have visible affordances.
 - Avoid undocumented backend assumptions.
 - Avoid broad unrelated refactors.
+- Add module-level HTML or template comments for the main page sections.
+- Add short logic comments for initialization, data requests, state switching, and core user actions when those flows are not self-evident.
 
 ## Target Validation
 
-- `vue`: verify Vue/Vite/Vant structure, Vue Router/Pinia wiring, PostCSS px-to-rem flow, and `npm run build`.
-- `react`: verify React/Webpack structure, React Router wiring, selected state library, PostCSS loader flow, and no Vite config or Vite scripts.
-- `vue-mp`: verify uni-app structure, `pages.json`, `manifest.json`, platform-safe `uni.*` APIs, and mini-program dev/build commands where available.
-- `react-mp`: verify TaroJS structure, app/page config, platform-safe `Taro.*` APIs, and mini-program dev/build commands where available.
+- `vue`: verify Vue/Vite/Vant structure, Vue Router/Pinia wiring, PostCSS px-to-rem flow, template comments, logic comments, and `npm run build`.
+- `react`: verify React/Webpack structure, React Router wiring, selected state library, PostCSS loader flow, JSX comments, logic comments, and no Vite config or Vite scripts.
+- `vue-mp`: verify uni-app structure, `pages.json`, `manifest.json`, platform-safe `uni.*` APIs, page comments, logic comments, and mini-program dev/build commands where available.
+- `react-mp`: verify TaroJS structure, app/page config, platform-safe `Taro.*` APIs, JSX comments, logic comments, and mini-program dev/build commands where available.
+- `native`: verify `index.html` and related static-site structure, `css/`, `js/`, `images/`, relative resource paths, HTML module comments, logic comments, and browser smoke checks.
 
 ## Validation
 
 Run the repo's actual commands:
 
 - Install dependencies if needed.
-- `npm run lint` or equivalent.
-- `npm run build` or equivalent.
-- Start the dev server when the app requires one.
-- Check the local URL returns a successful response.
+- `npm run lint` or equivalent when the selected target provides it.
+- `npm run build` or equivalent when the selected target provides it.
+- Start the dev server or preview server when the app requires one.
+- Check the local URL returns a successful response when a local server is used.
 - Use browser verification when the tool is available.
 
 ## Final Response
 
 Include:
 
-- Selected `targetType` for Stage 3 code generation.
+- Selected `targetType` for Stage 5 code generation.
 - Main outcome in one short paragraph.
 - Local dev URL if started.
 - Verification commands and results.
 - Important files or directories changed.
 - Known risks and follow-up needs.
-- The current stage completed and the next stage that requires confirmation, unless stage 3 is complete.
+- The current stage completed and the next stage that requires confirmation, unless Stage 5 is complete.
 
 Mention but do not force:
 
