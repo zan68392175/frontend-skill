@@ -17,7 +17,8 @@ For stage 2:
 2. Present a concise PRD plan.
 3. Wait for explicit user confirmation.
 4. Produce the detailed PRD.
-5. Summarize the result and ask for confirmation before stage 3.
+5. Verify the generated document is UTF-8 and the Chinese content is readable.
+6. Summarize the result and ask for confirmation before stage 3.
 
 For stage 3:
 
@@ -33,7 +34,8 @@ For stage 4:
 1. Discover local facts first.
 2. Generate the second confirmed PRD from the detailed PRD and the confirmed answers.
 3. Place it in `04二次确认需求文档/`.
-4. Summarize the result and ask for confirmation before stage 5.
+4. Verify the generated document is UTF-8 and the Chinese content is readable.
+5. Summarize the result and ask for confirmation before stage 5.
 
 For stage 5:
 
@@ -44,7 +46,8 @@ For stage 5:
 5. Present a concise frontend implementation plan that includes `targetType` and comment expectations.
 6. Wait for explicit user confirmation.
 7. Produce the frontend code in `code/`.
-8. Verify and summarize the result.
+8. Verify UTF-8 consistency for generated HTML, CSS, JS, Markdown, and config files.
+9. Verify and summarize the result.
 
 Accept confirmations such as:
 
@@ -78,6 +81,11 @@ Folder rules:
 - `code/`: place generated frontend source code here. If an existing frontend app already lives elsewhere, ask before relocating; otherwise update in place and note the exception.
 
 Use a real move/rename operation for source materials. Only copy instead of moving when the source is outside the writable workspace or moving would break an existing app/config; explain that exception explicitly.
+
+Encoding rule:
+
+- Treat all generated Markdown, HTML, CSS, JS, JSON, and configuration files as UTF-8 by default.
+- If Chinese content appears garbled, unreadable, or replaced by abnormal placeholder characters, fix the encoding before moving to the next stage.
 
 ## Input Collection
 
@@ -159,12 +167,14 @@ The PRD should cover:
 - Loading, empty, error, image failure, and action feedback states.
 - Non-functional requirements.
 - Acceptance criteria.
+- UTF-8 encoding and Chinese readability requirements for generated documents.
 
 After generation:
 
 - Provide the file path.
 - Summarize what changed.
 - Ask the user to confirm before generating PRD refinement questions.
+- Do not treat a document with garbled Chinese text as a valid stage output.
 
 ## Stage 3: PRD Refinement Questions
 
@@ -215,6 +225,7 @@ The second confirmed PRD should:
 - Add a clear section for confirmed decisions.
 - Resolve the implementation ambiguities identified in stage 3.
 - Become the only requirements baseline for stage 5.
+- Remain fully readable under UTF-8 encoding.
 
 After generation:
 
@@ -255,6 +266,7 @@ Then present an implementation plan with:
 - State ownership.
 - Styling and responsive strategy.
 - Required HTML structure comments and logic comments.
+- UTF-8 file encoding and Chinese readability checks.
 - Verification commands for the selected target.
 
 Default choices after `targetType` is known:
@@ -270,6 +282,11 @@ Comment requirements:
 - Add module-level HTML structure comments, such as header area, filter area, list area, dialog area, and footer action area.
 - Add logic comments for initialization flow, API requests, data adaptation, state switching, and core user interactions.
 - Do not add noisy line-by-line comments that restate obvious code.
+
+Encoding requirements:
+
+- Save generated code, generated documents, and related configuration files as UTF-8.
+- Ensure code comments, HTML module comments, PRD text, and README text remain readable in UTF-8.
 
 Implement in this order:
 
@@ -304,5 +321,6 @@ Final response should state:
 - What was generated.
 - Where the main files are.
 - Which checks passed.
+- Whether UTF-8 consistency and Chinese readability checks passed.
 - Dev server URL, if started.
 - Risks: unavailable design source, backend not running, dependency audit warnings, approximate visual fidelity.

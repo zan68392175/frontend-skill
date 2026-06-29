@@ -1,6 +1,6 @@
 ---
 name: frontend-one-click-site
-description: Guided staged frontend site generation from original requirements, design screenshot or Figma URL, frontend technical standard, and backend API document. Use when the user asks for "前端一键建站" or one-click frontend generation. The workflow archives source materials, generates a flowchart, waits for confirmation, creates a detailed PRD, collects PRD refinement questions for user confirmation, generates a second confirmed PRD, then confirms a code target type before generating Vue, React, uni-app mini-program, Taro mini-program, or native static-site frontend code with required structure and logic comments.
+description: Guided staged frontend site generation from original requirements, design screenshot or Figma URL, frontend technical standard, and backend API document. Use when the user asks for "前端一键建站" or one-click frontend generation. The workflow archives source materials, generates a flowchart, waits for confirmation, creates a detailed PRD, collects PRD refinement questions for user confirmation, generates a second confirmed PRD, then confirms a code target type before generating Vue, React, uni-app mini-program, Taro mini-program, or native static-site frontend code with required structure comments, logic comments, and UTF-8 encoding checks.
 ---
 
 # Frontend One Click Site
@@ -27,6 +27,7 @@ Stage 5 must determine `targetType` before code generation. The only valid value
    - If a Figma file URL has no node id, first inspect metadata if possible; ask for a node-specific URL or screenshots if design context cannot be read.
    - If Figma access is rate-limited or unavailable, continue from screenshots and documents, and clearly mark visual fidelity as a follow-up refinement.
    - Move source materials into `01原始材料/` before producing generated artifacts; do not leave original material files in the workspace root.
+   - Treat generated Markdown, HTML, CSS, JS, JSON, and configuration files as UTF-8 by default; if any source or output shows garbled Chinese text, fix the encoding before continuing.
 
 1. **Stage 1: visual flowchart from original requirements**
    - Generate the visual flowchart directly after reading the original requirements and confirming the required source document exists.
@@ -39,6 +40,7 @@ Stage 5 must determine `targetType` before code generation. The only valid value
    - Wait for explicit user confirmation before creating or updating the detailed PRD.
    - Expand the confirmed flow into a detailed requirements document with page modules, interactions, states, exceptions, and acceptance criteria.
    - Place the generated detailed requirements document in `03细化需求文档/`.
+   - Ensure the generated document is saved as UTF-8 and the Chinese content is readable before asking for the next confirmation.
    - After generation, summarize the output and ask for confirmation before stage 3. Do not collect PRD refinement questions until confirmed.
 
 3. **Stage 3: PRD refinement question confirmation**
@@ -53,6 +55,7 @@ Stage 5 must determine `targetType` before code generation. The only valid value
    - Generate a second confirmed requirements document from the detailed PRD plus the user-confirmed question answers.
    - The document should keep the stable body of the detailed PRD and add a clear section for confirmed decisions.
    - Place the second confirmed PRD in `04二次确认需求文档/`.
+   - Ensure the generated document is saved as UTF-8 and the Chinese content is readable before asking for the next confirmation.
    - After generation, summarize the output and ask for confirmation before stage 5. Do not generate frontend code until the second confirmed PRD is accepted.
 
 5. **Stage 5: frontend code generation**
@@ -66,6 +69,7 @@ Stage 5 must determine `targetType` before code generation. The only valid value
    - Place generated frontend code in `code/`.
    - Verify with install/lint/build/dev server commands appropriate to the selected target type.
    - Ensure generated code includes module-level HTML structure comments and logic comments that explain key intent, data flow, and user interactions.
+   - Ensure generated code files, PRD files, README files, and related configuration files are saved as UTF-8; do not treat outputs with garbled Chinese text as complete.
 
 ## Repo Grounding
 
@@ -96,6 +100,7 @@ Stage 5 must determine `targetType` before code generation. The only valid value
 - Stage 5 must deliver actual frontend code, not only a plan, unless the user has not selected `targetType` or explicitly asks for planning.
 - Source materials must be moved into `01原始材料/` with no root-level duplicate left behind; flowcharts in `02流程图/`; detailed PRDs in `03细化需求文档/`; second confirmed PRDs in `04二次确认需求文档/`; code in `code/`.
 - Stage 5 must treat the second confirmed PRD as the only requirements baseline; do not fall back to the unconfirmed detailed PRD.
+- All generated or updated Markdown, HTML, CSS, JS, JSON, and configuration files must use UTF-8 encoding; garbled Chinese content must be fixed before the stage is considered complete.
 - Final stage response must include the selected `targetType`, dev URL when a server was started, verification results, key files changed, and known risks.
 - Mention any unverified external dependencies, such as a backend server that was not running or a Figma file that could not be accessed.
 

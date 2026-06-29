@@ -18,7 +18,7 @@ Every Stage 5 implementation plan must include:
 targetType: vue | react | vue-mp | react-mp | native
 ```
 
-The plan must also restate the matched standard, scaffold strategy, output root, verification commands, and required comment strategy.
+The plan must also restate the matched standard, scaffold strategy, output root, verification commands, required comment strategy, and UTF-8 encoding expectations.
 
 ## `vue`: Vue Web App
 
@@ -32,6 +32,7 @@ Use when the user wants a standard Web frontend implemented with Vue.
 - API rule: keep requests in `services/` and normalize raw responses through adapters.
 - Styling rule: follow the Vue frontend standard, including PostCSS px-to-rem conversion and PC/mobile layout rules.
 - Comment rule: add module comments in templates and intent comments in page logic or hooks.
+- Encoding rule: save Vue source files, styles, Markdown, and config files as UTF-8 and ensure Chinese comments render normally.
 - Verification: dependency install, `npm run lint`, `npm run build`, and dev server smoke check when available.
 
 ## `react`: React Web App
@@ -46,6 +47,7 @@ Use when the user wants a standard Web frontend implemented with React.
 - API rule: keep browser requests in `services/`; use business hooks for page orchestration and data state.
 - Styling rule: follow the React frontend standard, including Webpack `postcss-loader` and px-to-rem conversion.
 - Comment rule: add JSX module comments and explain key page orchestration or hook behavior with short comments.
+- Encoding rule: save React source files, styles, Markdown, and config files as UTF-8 and ensure Chinese comments render normally.
 - Verification: dependency install, `npm run lint`, `npm run build`, and dev server smoke check when available.
 - Guardrail: generated files should not include `vite.config.*`, Vite scripts, or Vite-only environment access.
 
@@ -61,6 +63,7 @@ Use when the user wants a mini-program frontend implemented with Vue syntax.
 - API rule: use `uni.request`, `uni.downloadFile`, `uni.previewImage`, and platform-safe storage APIs instead of browser-only APIs.
 - Lifecycle rule: use uni-app page and component lifecycle conventions; avoid direct DOM assumptions.
 - Comment rule: annotate page sections in templates and explain cross-page flow, request logic, and platform-specific behavior in scripts.
+- Encoding rule: save uni-app page files, configuration files, Markdown, and comments as UTF-8 and ensure Chinese content renders normally.
 - Verification: dependency install, `npm run dev:mp-weixin` or project-equivalent development command, and `npm run build:mp-weixin` or project-equivalent build command.
 - Guardrail: do not generate Web-only router, DOM APIs, or browser download code for mini-program-only flows.
 
@@ -76,6 +79,7 @@ Use when the user wants a mini-program frontend implemented with React syntax.
 - API rule: use `Taro.request`, `Taro.downloadFile`, `Taro.previewImage`, and platform-safe APIs instead of browser-only APIs.
 - Lifecycle rule: use Taro page lifecycle and React hooks compatible with the target platform.
 - Comment rule: annotate JSX sections and describe lifecycle, request, and platform interaction intent where non-obvious.
+- Encoding rule: save Taro source files, configuration files, Markdown, and comments as UTF-8 and ensure Chinese content renders normally.
 - Verification: dependency install, `npm run dev:weapp` or project-equivalent development command, and `npm run build:weapp` or project-equivalent build command.
 - Guardrail: do not generate Vite/Webpack-only Web app files unless the selected Taro template requires its own config internally.
 
@@ -91,6 +95,7 @@ Use when the user wants a static-site enhanced Web frontend implemented with nat
 - Architecture rule: do not default to Vite, Webpack, Vue Router, React Router, Pinia, or other SPA infrastructure.
 - Styling rule: follow the native frontend standard, including rem adaptation, public/page style separation, and relative asset paths.
 - Comment rule: add clear HTML module comments for page sections and logic comments for initialization, event binding, preloading, and user interaction handling.
+- Encoding rule: `index.html` must declare `meta charset="utf-8"`, and HTML, CSS, JS, Markdown, and resource documentation files must be saved as UTF-8.
 - Verification: static file structure check, resource path check, browser smoke check, and any project-specific preview command if one exists.
 
 ## Ambiguity Handling

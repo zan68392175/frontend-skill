@@ -11,6 +11,7 @@
 - Create or use the required archive folders: `01原始材料/`, `02流程图/`, `03细化需求文档/`, `04二次确认需求文档/`, `code/`.
 - Move source requirements, backend API docs, and frontend technical docs into `01原始材料/`.
 - Confirm no duplicate original material files remain in the workspace root.
+- Confirm generated and updated files are intended to use UTF-8 before writing stage outputs.
 
 ## Stage Gate Checklist
 
@@ -29,6 +30,7 @@
 - Stage 5: if `targetType` is missing, ask the user to choose `vue`, `react`, `vue-mp`, `react-mp`, or `native` and do not edit code.
 - Stage 5: present the frontend implementation plan with `targetType` and required comment strategy, then wait for confirmation before editing code.
 - Stage 5 output: place generated frontend code in `code/` unless adapting an existing app in place with user approval.
+- Stage 2, Stage 4, and Stage 5 outputs must pass UTF-8 readability checks before the stage is considered complete.
 
 ## During Implementation
 
@@ -42,6 +44,8 @@
 - Avoid broad unrelated refactors.
 - Add module-level HTML or template comments for the main page sections.
 - Add short logic comments for initialization, data requests, state switching, and core user actions when those flows are not self-evident.
+- Ensure new or updated Markdown, HTML, CSS, JS, JSON, and config files are saved as UTF-8.
+- Ensure Chinese titles, text, comments, and directory names do not contain garbled or unreadable characters.
 
 ## Target Validation
 
@@ -50,6 +54,7 @@
 - `vue-mp`: verify uni-app structure, `pages.json`, `manifest.json`, platform-safe `uni.*` APIs, page comments, logic comments, and mini-program dev/build commands where available.
 - `react-mp`: verify TaroJS structure, app/page config, platform-safe `Taro.*` APIs, JSX comments, logic comments, and mini-program dev/build commands where available.
 - `native`: verify `index.html` and related static-site structure, `css/`, `js/`, `images/`, relative resource paths, HTML module comments, logic comments, and browser smoke checks.
+- All targets: verify generated files are UTF-8 and Chinese content is readable without replacement characters or乱码.
 
 ## Validation
 
@@ -61,6 +66,7 @@ Run the repo's actual commands:
 - Start the dev server or preview server when the app requires one.
 - Check the local URL returns a successful response when a local server is used.
 - Use browser verification when the tool is available.
+- Check representative generated documents and code files for UTF-8 readability when they contain Chinese text.
 
 ## Final Response
 
@@ -70,6 +76,7 @@ Include:
 - Main outcome in one short paragraph.
 - Local dev URL if started.
 - Verification commands and results.
+- UTF-8 and Chinese readability check results.
 - Important files or directories changed.
 - Known risks and follow-up needs.
 - The current stage completed and the next stage that requires confirmation, unless Stage 5 is complete.

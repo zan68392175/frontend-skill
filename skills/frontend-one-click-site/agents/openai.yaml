@@ -1,4 +1,4 @@
 interface:
   display_name: "前端一键建站"
-  short_description: "五阶段生成流程图、PRD、二次确认需求，并按 Vue/React/uni-app/Taro/native 目标类型生成代码"
-  default_prompt: "Use $frontend-one-click-site to move source materials into 01原始材料, generate a flowchart, wait for confirmation before creating the PRD, collect PRD refinement questions, generate a second confirmed PRD in 04二次确认需求文档, then confirm targetType as vue, react, vue-mp, react-mp, or native before generating frontend code with structure and logic comments."
+  short_description: "五阶段生成流程图、PRD、二次确认需求，并按 Vue/React/uni-app/Taro/native 目标类型生成 UTF-8 可读代码"
+  default_prompt: "Use $frontend-one-click-site to move source materials into 01原始材料, generate a flowchart, wait for confirmation before creating the PRD, collect PRD refinement questions, generate a second confirmed PRD in 04二次确认需求文档, then confirm targetType as vue, react, vue-mp, react-mp, or native before generating frontend code with structure comments, logic comments, and UTF-8 readability checks."
